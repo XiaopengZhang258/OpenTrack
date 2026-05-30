@@ -1,0 +1,56 @@
+DATASETS:
+  NAME: Anti-UAV410
+  TYPE: SOT
+  PATH: /home/buaad723/桌面/zxp/GraduationProject/data/Anti-UAV410
+  PAIRS_PER_SEQ: 200
+  TRANSFORM:
+    TRAINING:
+      - { NAME: TransToDetect, TYPE: SOT}
+
+MODEL:
+  NAME: U2Tracker
+  TRACK_TYPE: SOT
+  NUM_CLASSES: 1
+  NUM_QUERIES: 50
+  AUX_LOSS: &AUX_LOSS True
+  # backbone
+  IN_CHANNELS: 3
+  RETURN_LAYERS: ['layer4', 'layer3', 'layer2']
+  # deformable transformer
+  D_MODEL: 256
+  RETURN_INTERM: *AUX_LOSS
+  BOX_REFINE: *AUX_LOSS
+
+  TWO_STAGE: False
+  NUM_PROPOSALS: 50
+
+  PRETRAINED: ~
+
+OPTIMIZATION:
+  BATCH_SIZE_PER_GPU: 8
+  NUM_EPOCHS: 120
+  EVAL_INTERVAL: 5
+  CKPT_SAVE_INTERVAL: 10
+  MIN_CKPT_SAVE_EPOCH: 10
+
+  AMP: False
+
+
+  OPTIMIZER:
+    NAME: SGD
+    LR: 0.001
+    WEIGHT_DECAY: 5.0e-4
+    MOMENTUM: 0.9
+
+  SCHEDULER:
+    NAME: StepLR
+    STEP_SIZE: 30
+    GAMMA: 0.1
+
+  CRITERION:
+    AUX_LOSS: *AUX_LOSS
+    WEIGHT_DICT: { loss_ce: 1, loss_bbox: 2, loss_giou:  2}
+    FOCAL_ALPHA: 0.25
+
+
+

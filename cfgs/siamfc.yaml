@@ -1,0 +1,50 @@
+DATASETS:
+  NAME: Anti-UAV410
+  TYPE: SOT
+  PATH: /home/buaad723/桌面/zxp/GraduationProject/data/Anti-UAV410
+  SPLIT: [train, val, test]
+  PAIRS_PER_SEQ: 2
+  TRANSFORM:
+    TRAIN:
+      - { NAME: ReferenceCrop, EXAMPLE_SIZE: 127, INSTANCE_SIZE: 255, CONTEXT: 0.5 }
+
+MODEL:
+  NAME: SiamFC
+  EXAMPLE_SIZE: 127
+  INSTANCE_SIZE: 255
+  PRETRAINED: /home/buaad723/桌面/zxp/GraduationProject/code/ckpt/epoch_50.pth
+  CONTEXT: 0.5
+
+OPTIMIZATION:
+  BATCH_SIZE: 8
+  NUM_WORKERS: 8
+  NUM_EPOCHS: 50
+  EVAL_INTERVAL: 5
+  CKPT_SAVE_INTERVAL: 5
+  MIN_CKPT_SAVE_EPOCH: 10
+
+  OPTIMIZER:
+    NAME: SGD
+    LR: &LR 0.01
+    WEIGHT_DECAY: 5.0e-4
+    MOMENTUM: 0.9
+
+  SCHEDULER:
+    NAME: ExponentialLR
+    START_LR: *LR
+    END_LR: 1.0e-5
+
+EVALUATION:
+  RESPONSE_UPSIZE: 272
+  SCALE_RATIO: 1.025
+  SCALE_FACTORS: [-2, -1, 0, 1, 2]
+  WINDOW_INFLUENCE: 0.176
+  SCALE_LR: 0.35
+
+
+
+
+
+
+
+

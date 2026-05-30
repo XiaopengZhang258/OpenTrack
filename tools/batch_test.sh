@@ -1,0 +1,9 @@
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_270.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_240.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_210.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_180.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_150.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_120.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_90.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_60.pth --exp_tag omnitracker_mot_300e
+python tools/test.py --config_file cfgs/omnitracker_mot.yaml --checkpoint experiments/omnitracker_mot_300e/checkpoints/epoch_30.pth --exp_tag omnitracker_mot_300e
