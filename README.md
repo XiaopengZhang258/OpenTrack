@@ -6,7 +6,7 @@ OpenTrack is an open-source codebase focused on visual object tracking algorithm
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/yourusername/OpenTrack.git
+   git clone https://github.com/XiaopengZhang258/OpenTrack.git
    ```
 2. Set up the environment:
    It is recommended to use an Anaconda environment. Please refer to the dependencies listed in the `env_list.md` file.
